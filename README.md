@@ -22,6 +22,21 @@ APF2 (pruebas de hipotesis sobre la misma muestra):
     uv run --system-certs --with matplotlib --with scipy --with numpy python graficos_apf2.py
     uv run --system-certs python tabla_anexo_apf2.py <salida.tex>
 
+Proyecto final (regresion lineal multiple sobre la misma muestra, ampliada con
+el tiempo hasta la primera respuesta en `datos/muestra_proy.json`):
+
+    uv run --system-certs python descargar_muestra_proy.py     # ya corrido: se niega a repetir
+    uv run --system-certs --with scipy --with numpy python analisis_proy.py
+    uv run --system-certs --with matplotlib --with scipy --with numpy python graficos_proy.py
+    uv run --system-certs --with scipy --with numpy python tabla_anexo_proy.py <salida.tex>
+
+`analisis_proy.py` estima `ln(horas_cierre) = b0 + b1 ln(horas_1ra_respuesta) +
+b2 ln(1 + comentarios)` con las matrices del curso (`b = (X'X)^-1 X'y`), la
+tabla ANOVA, las t, el IC de la respuesta media, el intervalo de prediccion y
+los supuestos (Shapiro-Wilk, K-S, Breusch-Pagan, Durbin-Watson, rachas), todo
+a mano con numpy. Escribe `resultados_proy.json`; `test_proy.py` lo controla
+contra `numpy.linalg.lstsq` y scipy.
+
 ## Tests
 
     uv run --system-certs --with pytest --with scipy --with numpy python -m pytest -v
